@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고대 이스라엘의 절기와 농업 주기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #FDFBF7; /* Warm paper tone */
+            color: #2D2A26;
+        }
+        
+        h1, h2, h3, .serif-font {
+            font-family: 'Noto Serif KR', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BC8A5F; 
+        }
+
+        /* Cycle Wheel specific styles for responsiveness */
+        #cycle-wheel {
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Earth Tones (Olive #606C38, Wheat #D4A373, Clay #BC4749, Rain Blue #457B9D) -->
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Hero -->
+    <header class="bg-[#2D2A26] text-[#FDFBF7] py-8 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">고대 이스라엘의 절기와 농업 주기</h1>
+            <p class="text-lg md:text-xl font-light opacity-90 max-w-2xl mx-auto">
+                하늘의 시간(절기)과 땅의 시간(농사)이 만나는 곳.<br>
+                비와 이슬, 그리고 믿음의 사이클을 탐험해 보세요.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow container mx-auto px-4 py-8 space-y-12">
+
+        <!-- Section 1: Circular Overview Infographic (Wheel) - UPDATED -->
+        <section id="cycle-overview" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#BC4749]">
+            <div class="mb-6 text-center">
+                <h2 class="text-2xl font-bold text-[#BC4749] mb-2">🔄 12개월 순환 및 핵심 주기</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    각 월의 농업적 특징과 절기를 요약하여 순환을 시각화합니다. (클릭하여 상세 정보 확인)
+                </p>
+            </div>
+
+            <div class="flex justify-center">
+                <!-- Wheel Container: Increased max-width for better spacing of larger cards -->
+                <div id="cycle-wheel" class="relative w-full max-w-4xl rounded-full border-8 border-gray-100 shadow-xl bg-white">
+                    
+                    <!-- Center Content - MODIFIED in JS to implement user's precise seasonal positioning -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-12 text-center">
+                        <div class="w-4/5 h-4/5 rounded-full bg-gray-50 border-4 border-[#606C38]/50 flex flex-col items-center justify-center p-4">
+                            <h3 class="text-3xl font-serif font-bold text-[#2D2A26]">이스라엘의 시간</h3>
+                            <p class="text-lg text-gray-600 mt-2">히브리 월별 순환</p>
+                        </div>
+                        
+                        <!-- Season Transition Markers: IMPLEMENTED USER'S REQUEST -->
+                        <!-- 1. 봄 (Spring) - Near Nisan (1월) - Top Center -->
+                        <div class="absolute top-[18%] text-xl font-extrabold text-[#BC4749] leading-tight">
+                            <i class="fas fa-leaf mr-1"></i> 봄 (Spring)
+                        </div>
+
+                        <!-- 2. 가을 (Autumn) - Near Tishrei (7월) - Bottom Center -->
+                        <div class="absolute bottom-[18%] text-xl font-extrabold text-[#606C38] leading-tight">
+                            <i class="fas fa-mountain mr-1"></i> 가을 (Autumn)
+                        </div>
+
+                        <!-- 건기 (Dry) / 여름 (Summer) - Near Tammuz (4월) - Right Center -->
+                        <div class="absolute right-[18%] text-xl font-extrabold text-[#D4A373] leading-tight -translate-y-1/2 top-1/2 text-right">
+                            건기 (여름) <i class="fas fa-sun ml-1"></i>
+                        </div>
+
+                        <!-- 우기 (Rainy) / 겨울 (Winter) - Near Tevet (10월) - Left Center -->
+                        <div class="absolute left-[18%] text-xl font-extrabold text-[#457B9D] leading-tight -translate-y-1/2 top-1/2 text-left">
+                            <i class="fas fa-cloud-showers-heavy mr-1"></i> 우기 (겨울)
+                        </div>
+                    </div>
+
+                    <!-- Month Segments (Injected by JS) -->
+                    
+                </div>
+            </div>
+            <div class="text-center mt-6 text-sm text-gray-500">
+                <p>각 월을 클릭하면 아래 '월별 탐험'에서 상세 정보를 바로 확인할 수 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Calendar Dashboard (Original Section 1) -->
+        <section id="dashboard" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#606C38]">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-[#606C38] mb-2">📅 월별 탐험 (Month Explorer)</h2>
+                <p class="text-gray-600">아래의 히브리 월을 클릭하여 해당 시기의 날씨, 농사 활동, 그리고 절기를 확인하세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Navigation: Month Grid -->
+                <div class="lg:col-span-1 space-y-4">
+                    <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">종교력 (성경 기준)</h3>
+                    <div id="month-grid" class="grid grid-cols-3 gap-2">
+                        <!-- Buttons injected by JS -->
+                    </div>
+                    <div class="mt-4 p-4 bg-gray-50 rounded-lg text-sm text-gray-500">
+                        <p><i class="fas fa-info-circle mr-1"></i> <strong>1월(니산월)</strong>은 봄에 시작합니다.</p>
+                        <p class="mt-1"><i class="fas fa-cloud-rain mr-1"></i> 겨울은 우기, 여름은 건기입니다.</p>
+                    </div>
+                </div>
+
+                <!-- Context Panel: Dynamic Content -->
+                <div class="lg:col-span-2">
+                    <div id="month-detail-card" class="h-full border border-gray-200 rounded-xl p-6 bg-[#FDFBF7] transition-all duration-300">
+                        <!-- Content injected by JS -->
+                        <div class="flex items-center justify-center h-full text-gray-400">
+                            <p>좌측의 달을 선택하여 상세 정보를 확인하세요.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW Section: Crop Timing Features -->
+        <section id="crop-features" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#D4A373]">
+            <div class="mb-8 text-center">
+                <h2 class="text-2xl font-bold text-[#D4A373] mb-2">🌱 작물별 시기 특징 (Five Main Crops)</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    고대 이스라엘의 주요 5대 작물(곡식, 포도, 올리브)의 생육 주기와 핵심 시점을 확인하세요.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                
+                <!-- 1. 보리 (Barley) -->
+                <div class="bg-[#F8F6E6] p-4 rounded-lg shadow-sm border border-[#D4A373] card-hover">
+                    <h3 class="font-bold text-xl text-[#BC4749] mb-2"><i class="fas fa-seedling mr-1"></i> 보리</h3>
+                    <p class="text-sm text-gray-700 mb-1"><strong>구분:</strong> 이른 곡식 (Early Grain)</p>
+                    <hr class="my-1 border-gray-200">
+                    <ul class="text-sm space-y-1 text-gray-600">
+                        <li><span class="font-semibold text-[#606C38]">파종:</span> 마르헤스반월 (8월)</li>
+                        <li><span class="font-semibold text-[#606C38]">개화:</span> 스밧월 (11월)</li>
+                        <li><span class="font-semibold text-[#606C38]">추수:</span> 니산월 (1월) ~ 이야르월 (2월)</li>
+                        <li><span class="font-semibold text-[#BC4749]">절기:</span> 초실절 (첫 보리 수확)</li>
+                    </ul>
+                </div>
+
+                <!-- 2. 밀 (Wheat) -->
+                <div class="bg-[#F8F6E6] p-4 rounded-lg shadow-sm border border-[#D4A373] card-hover">
+                    <h3 class="font-bold text-xl text-[#606C38] mb-2"><i class="fas fa-wheat-awn mr-1"></i> 밀</h3>
+                    <p class="text-sm text-gray-700 mb-1"><strong>구분:</strong> 주 곡식 (Main Grain)</p>
+                    <hr class="my-1 border-gray-200">
+                    <ul class="text-sm space-y-1 text-gray-600">
+                        <li><span class="font-semibold text-[#606C38]">파종:</span> 마르헤스반월/기슬르월 (8-9월)</li>
+                        <li><span class="font-semibold text-[#606C38]">성숙:</span> 니산월 (1월) 이후</li>
+                        <li><span class="font-semibold text-[#606C38]">추수:</span> 이야르월 (2월) ~ 시완월 (3월)</li>
+                        <li><span class="font-semibold text-[#BC4749]">절기:</span> 칠칠절 (밀 수확 마침)</li>
+                    </ul>
+                </div>
+                
+                <!-- 3. 포도 (Grape) -->
+                <div class="bg-[#FAE9F0] p-4 rounded-lg shadow-sm border border-[#BC4749] card-hover">
+                    <h3 class="font-bold text-xl text-[#A3004C] mb-2"><i class="fas fa-grape mr-1"></i> 포도</h3>
+                    <p class="text-sm text-gray-700 mb-1"><strong>구분:</strong> 주요 과일 (Wine Source)</p>
+                    <hr class="my-1 border-gray-200">
+                    <ul class="text-sm space-y-1 text-gray-600">
+                        <li><span class="font-semibold text-[#606C38]">파종/성장:</span> 겨울 내내</li>
+                        <li><span class="font-semibold text-[#606C38]">개화:</span> 니산월 (1월)</li>
+                        <li><span class="font-semibold text-[#606C38]">추수:</span> 탐무즈월 (4월) ~ 엘룰월 (6월)</li>
+                        <li><span class="font-semibold text-[#BC4749]">특징:</span> 포도원 청소 및 포도주 틀 밟기</li>
+                    </ul>
+                </div>
+
+                <!-- 4. 무화과 (Fig) -->
+                <div class="bg-[#E9FBE9] p-4 rounded-lg shadow-sm border border-[#606C38] card-hover">
+                    <h3 class="font-bold text-xl text-[#4C6C00] mb-2"><i class="fas fa-leaf mr-1"></i> 무화과</h3>
+                    <p class="text-sm text-gray-700 mb-1"><strong>구분:</strong> 이중 수확 (Dual Harvest)</p>
+                    <hr class="my-1 border-gray-200">
+                    <ul class="text-sm space-y-1 text-gray-600">
+                        <li><span class="font-semibold text-[#606C38]">이른 수확:</span> 탐무즈월 (4월) - '비쿠라'</li>
+                        <li><span class="font-semibold text-[#606C38]">주요 수확:</span> 엘룰월 (6월) ~ 티슈리월 (7월)</li>
+                        <li><span class="font-semibold text-[#606C38]">건조/저장:</span> 티슈리월 (7월)</li>
+                        <li><span class="font-semibold text-[#BC4749]">특징:</span> 여름 내내 열매가 열림</li>
+                    </ul>
+                </div>
+
+                <!-- 5. 올리브 (Olive) -->
+                <div class="bg-[#F0F5EC] p-4 rounded-lg shadow-sm border border-[#457B9D] card-hover">
+                    <h3 class="font-bold text-xl text-[#2D4558] mb-2"><i class="fas fa-hand-holding-droplet mr-1"></i> 올리브</h3>
+                    <p class="text-sm text-gray-700 mb-1"><strong>구분:</strong> 가을 수확 (Oil Source)</p>
+                    <hr class="my-1 border-gray-200">
+                    <ul class="text-sm space-y-1 text-gray-600">
+                        <li><span class="font-semibold text-[#606C38]">파종/성장:</span> 장기 숙성</li>
+                        <li><span class="font-semibold text-[#606C38]">개화:</span> 이른 봄</li>
+                        <li><span class="font-semibold text-[#606C38]">추수:</span> 티슈리월 (7월) ~ 마르헤스반월 (8월)</li>
+                        <li><span class="font-semibold text-[#BC4749]">특징:</span> 마지막 추수, 기름 추출</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Section 3: Agricultural Cycle Visualization (Original Section 2) -->
+        <section id="agri-chart-section" class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#D4A373]">
+            <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-[#D4A373] mb-2">🌾 농업 및 강수 주기 시각화</h2>
+                    <p class="text-gray-600">이른 비와 늦은 비, 그리고 작물의 파종과 수확 시기를 한눈에 비교합니다.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-2">
+                    <span class="px-3 py-1 bg-[#457B9D] text-white text-xs rounded-full">우기 (비)</span>
+                    <span class="px-3 py-1 bg-[#606C38] text-white text-xs rounded-full">파종/성장</span>
+                    <span class="px-3 py-1 bg-[#D4A373] text-white text-xs rounded-full">곡식 수확</span>
+                    <span class="px-3 py-1 bg-[#BC4749] text-white text-xs rounded-full">과일 수확</span>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="agriChart"></canvas>
+            </div>
+            <div class="mt-4 text-center text-sm text-gray-500">
+                * X축은 종교력(1월~12월)을 나타냅니다. 막대는 해당 활동이 활발한 기간을 의미합니다.
+            </div>
+        </section>
+
+        <!-- Section 4: The 7 Feasts Breakdown (Original Section 3) -->
+        <section id="feasts" class="space-y-6">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-[#2D2A26]">✡️ 이스라엘의 7대 절기</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-2">
+                    농업 주기에 맞춰 구원, 수확, 완성을 노래하는 여호와의 절기들입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Spring Feasts -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                    <div class="bg-[#E9F5E9] p-4 border-b border-[#606C38]">
+                        <h3 class="text-xl font-bold text-[#2D5A2D]"><i class="fas fa-seedling mr-2"></i>봄의 절기 (니산월)</h3>
+                        <p class="text-sm text-[#2D5A2D] opacity-80">구원과 새로운 시작</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-grow">
+                        <div class="border-l-4 border-[#606C38] pl-3">
+                            <h4 class="font-bold text-gray-800">1. 유월절 (Pesach)</h4>
+                            <p class="text-sm text-gray-600">1월 14일. 죽음의 재앙이 넘어감. 구원의 시작.</p>
+                        </div>
+                        <div class="border-l-4 border-[#606C38] pl-3">
+                            <h4 class="font-bold text-gray-800">2. 무교절 (Matzot)</h4>
+                            <p class="text-sm text-gray-600">1월 15-21일. 누룩 없는 빵. 죄로부터의 성별.</p>
+                        </div>
+                        <div class="border-l-4 border-[#606C38] pl-3">
+                            <h4 class="font-bold text-gray-800">3. 초실절 (Firstfruits)</h4>
+                            <p class="text-sm text-gray-600">첫 보리 수확을 드림. 부활의 첫 열매.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summer Feasts -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                    <div class="bg-[#FFF8E1] p-4 border-b border-[#FBC02D]">
+                        <h3 class="text-xl font-bold text-[#B08605]"><i class="fas fa-sun mr-2"></i>여름 절기 (시완월)</h3>
+                        <p class="text-sm text-[#B08605] opacity-80">수확과 율법의 완성</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-grow">
+                        <div class="border-l-4 border-[#FBC02D] pl-3">
+                            <h4 class="font-bold text-gray-800">4. 칠칠절 / 오순절 (Shavuot)</h4>
+                            <p class="text-sm text-gray-600">초실절 후 50일. 밀 수확 감사. 율법 수여 및 성령 강림.</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded text-sm text-gray-500 italic">
+                            여름은 긴 건기이며, 농사일이 가장 바쁜 시기입니다. 별도의 큰 절기 없이 말씀과 수확에 집중합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Autumn Feasts -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                    <div class="bg-[#FBE9E7] p-4 border-b border-[#D84315]">
+                        <h3 class="text-xl font-bold text-[#BF360C]"><i class="fas fa-trumpet mr-2"></i>가을 절기 (티슈리월)</h3>
+                        <p class="text-sm text-[#BF360C] opacity-80">심판과 영원한 안식</p>
+                    </div>
+                    <div class="p-4 space-y-4 flex-grow">
+                        <div class="border-l-4 border-[#D84315] pl-3">
+                            <h4 class="font-bold text-gray-800">5. 나팔절 (Rosh Hashanah)</h4>
+                            <p class="text-sm text-gray-600">7월 1일. 새해(민간력)의 시작. 회개의 나팔 소리.</p>
+                        </div>
+                        <div class="border-l-4 border-[#D84315] pl-3">
+                            <h4 class="font-bold text-gray-800">6. 속죄일 (Yom Kippur)</h4>
+                            <p class="text-sm text-gray-600">7월 10일. 대속죄일. 민족적 회개와 정결.</p>
+                        </div>
+                        <div class="border-l-4 border-[#D84315] pl-3">
+                            <h4 class="font-bold text-gray-800">7. 초막절 (Sukkot)</h4>
+                            <p class="text-sm text-gray-600">7월 15-21일. 마지막 추수(과일) 저장. 광야 생활 기념.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2D2A26] text-gray-400 py-6 text-center text-sm">
+        <p>고대 이스라엘의 시간과 땅 | Source: Ancient Israel Agricultural Report</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data Storage ---
+        const monthsData = [
+            // id: 월 번호, name: 한글 월 이름, sub: 히브리 월 이름 (한글 음역), hebrewScript: 히브리 문자
+            { id: 1, name: "니산월 (1월)", sub: "니산", hebrewScript: "נִיסָן", modern: "3-4월", season: "DryStart", rain: "늦은 비 (종료)", agri: "🌾 보리 추수 시작 (초실절)", feasts: ["유월절 (14일)", "무교절 (15-21일)", "초실절"], desc: "종교력의 시작. 겨울비가 그치고 건기가 시작됨. 겨우내 자란 보리를 처음 베는 시기." },
+            { id: 2, name: "이야르월 (2월)", sub: "이야르", hebrewScript: "אִיָּר", modern: "4-5월", season: "Dry", rain: "건기", agri: "🌾 보리 추수 계속, 밀 추수 시작", feasts: ["(소 유월절)"], desc: "본격적인 건기. 보리 타작이 한창이며, 밀이 익어가는 시기." },
+            { id: 3, name: "시완월 (3월)", sub: "시완", hebrewScript: "סִיוָן", modern: "5-6월", season: "Dry", rain: "건기", agri: "🍞 밀 추수 마침", feasts: ["칠칠절 / 오순절"], desc: "밀 추수가 완료되는 기쁨의 시기. 첫 열매를 드린 후 50일째." },
+            { id: 4, name: "탐무즈월 (4월)", sub: "탐무즈", hebrewScript: "תַּמּוּז", modern: "6-7월", season: "DryHot", rain: "건기 (폭염)", 
+              agri: "🍇 이른 무화과 수확 시작, 포도 성숙",
+              feasts: [], 
+              desc: "태양이 뜨거운 시기. 첫 열매인 이른 무화과('비쿠라') 수확이 시작되며, 포도와 다른 여름 과일이 성숙합니다."
+            },
+            { id: 5, name: "아브월 (5월)", sub: "아브", hebrewScript: "אָב", modern: "7-8월", season: "DryHot", rain: "건기 (폭염)", agri: "🍇 대추야자, 여름 과일 수확", feasts: ["(성전 파괴일 - 후대)"], desc: "가장 더운 달. 포도 수확이 일부 시작됨." },
+            { id: 6, name: "엘룰월 (6월)", sub: "엘룰", hebrewScript: "אֱלוּל", modern: "8-9월", season: "DryEnd", rain: "건기 끝", 
+              agri: "🍷 포도 및 주요 무화과 수확 시작",
+              feasts: [], 
+              desc: "건기가 끝나감. 가을 절기를 준비하며 포도와 주요 무화과 수확을 시작하고, 포도주 틀을 밟습니다."
+            },
+            { id: 7, name: "티슈리월 (7월)", sub: "티슈리", hebrewScript: "תִּשְׁרֵי", modern: "9-10월", season: "Change", rain: "이른 비 준비", 
+              agri: "🍷 포도/올리브/무화과 수확 마침 (저장)",
+              feasts: ["나팔절 (1일)", "속죄일 (10일)", "초막절 (15-21일)"], 
+              desc: "민간력의 새해. 일 년 중 가장 중요한 달. 모든 소출(곡식, 포도, 올리브, 무화과 등)을 창고에 저장하고 안식합니다."
+            },
+            { id: 8, name: "마르헤스반 (8월)", sub: "마르헤스반", hebrewScript: "מַרְחֶשְׁוָן", modern: "10-11월", season: "RainStart", rain: "🌧️ 이른 비 시작", agri: "🌱 파종 시작 (밀, 보리)", feasts: [], desc: "땅을 적시는 이른 비가 내림. 굳은 땅을 갈고 씨를 뿌리는 중요한 시기." },
+            { id: 9, name: "기슬르월 (9월)", sub: "기슬르", hebrewScript: "כִּסְלֵו", modern: "11-12월", season: "Rain", rain: "우기", agri: "🌱 곡식 성장", feasts: ["수전절 (하누카)"], desc: "비가 많이 오고 추워짐. 겨울 농사의 성장기." },
+            { id: 10, name: "데벳월 (10월)", sub: "데벳", hebrewScript: "טֵבֵת", modern: "12-1월", season: "RainCold", rain: "우기 (한겨울)", agri: "❄️ 성장 정체", feasts: [], desc: "가장 추운 달. 높은 산지에는 눈이 내리기도 함." },
+            { id: 11, name: "스밧월 (11월)", sub: "스밧", hebrewScript: "שְׁבָט", modern: "1-2월", season: "Rain", rain: "우기", agri: "🌳 아몬드 개화, 성장 재개", feasts: [], desc: "추위가 풀리기 시작. 나무들이 깨어나고 곡식이 다시 자람." },
+            { id: 12, name: "아달월 (12월)", sub: "아달", hebrewScript: "אֲדָר", modern: "2-3월", season: "RainEnd", rain: "🌧️ 늦은 비", agri: "🌾 이삭 팸, 마지막 성장", feasts: ["부림절"], desc: "봄 비(늦은 비)가 내려 곡식을 알차게 만듦. 수확을 앞둔 시기." }
+        ];
+
+        // --- State Management ---
+        let currentMonthId = 1; // Default to Nisan
+
+        // --- DOM Elements ---
+        const monthGridEl = document.getElementById('month-grid');
+        const monthDetailCardEl = document.getElementById('month-detail-card');
+        const agriChartEl = document.getElementById('agriChart');
+        const cycleWheelEl = document.getElementById('cycle-wheel'); 
+
+        // --- Initialization ---
+        function init() {
+            renderCycleWheel(); // New call first
+            renderMonthButtons();
+            renderMonthDetail(currentMonthId);
+            renderChart();
+        }
+
+        // --- New Render Function: Cycle Wheel (UPDATED for smaller cards) ---
+        function renderCycleWheel() {
+            const centerX = 50; 
+            const centerY = 50;
+            // Radius reduced to accommodate larger card sizes without overlap
+            const radius = 40; 
+            const angleStep = 360 / monthsData.length;
+
+            // Clear previous segments before adding new ones
+            // Preserve the inner content structure
+            const centerContent = `
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-12 text-center">
+                    <div class="w-4/5 h-4/5 rounded-full bg-gray-50 border-4 border-[#606C38]/50 flex flex-col items-center justify-center p-4">
+                        <h3 class="text-3xl font-serif font-bold text-[#2D2A26]">이스라엘의 시간</h3>
+                        <p class="text-lg text-gray-600 mt-2">히브리 월별 순환</p>
+                    </div>
+
+                    <!-- 1. 봄 (Spring) - Near Nisan (1월) - Top Center -->
+                    <div class="absolute top-[18%] text-xl font-extrabold text-[#BC4749] leading-tight">
+                        <i class="fas fa-leaf mr-1"></i> 봄 (Spring)
+                    </div>
+
+                    <!-- 2. 가을 (Autumn) - Near Tishrei (7월) - Bottom Center -->
+                    <div class="absolute bottom-[18%] text-xl font-extrabold text-[#606C38] leading-tight">
+                        <i class="fas fa-mountain mr-1"></i> 가을 (Autumn)
+                    </div>
+
+                    <!-- 건기 (Dry) / 여름 (Summer) - Near Tammuz (4월) - Right Center -->
+                    <div class="absolute right-[18%] text-xl font-extrabold text-[#D4A373] leading-tight -translate-y-1/2 top-1/2 text-right">
+                        건기 (여름) <i class="fas fa-sun ml-1"></i>
+                    </div>
+
+                    <!-- 우기 (Rainy) / 겨울 (Winter) - Near Tevet (10월) - Left Center -->
+                    <div class="absolute left-[18%] text-xl font-extrabold text-[#457B9D] leading-tight -translate-y-1/2 top-1/2 text-left">
+                        <i class="fas fa-cloud-showers-heavy mr-1"></i> 우기 (겨울)
+                    </div>
+                </div>
+            `;
+            cycleWheelEl.innerHTML = centerContent;
+
+            const segmentsHTML = monthsData.map((m, index) => {
+                const angle = (index * angleStep) - 90; // Start at 12 o'clock (-90 deg), go clockwise
+                const radians = angle * (Math.PI / 180);
+                
+                // Calculate position on the circle edge
+                const x = centerX + radius * Math.cos(radians);
+                const y = centerY + radius * Math.sin(radians);
+
+                // Prepare Content for the 3 lines
+                // 1. 농사적 특징 (첫 번째 쉼표까지만 사용)
+                const agriText = m.agri.split(',')[0].trim()
+                    .replace('🌾', '').replace('🍞', '').replace('🍇', '').replace('🍷', '').replace('🌱', '').replace('🌳', '').replace('❄️', '').trim();
+                
+                // 2. 절기 (짧은 이름으로 나열)
+                const feastText = m.feasts.length > 0 
+                    ? m.feasts.map(f => f.split(' ')[0]).join(', ') // Use short feast names
+                    : '주요 절기 없음';
+                
+                // 3. Style based on season/activity
+                let bgColor = 'bg-white';
+                let borderColor = 'border-gray-200';
+                let agriColor = 'text-[#606C38]';
+                let feastColor = 'text-[#BC4749]';
+
+                // 겨울 우기 / 파종 (8월~1월)
+                if (m.id >= 8 || m.id === 1) { 
+                    bgColor = 'bg-blue-50/70';
+                    borderColor = 'border-[#457B9D]';
+                } 
+                // 봄/여름 건기 / 수확 (2월~7월)
+                if (m.id >= 2 && m.id <= 7) { 
+                    bgColor = 'bg-yellow-50/70';
+                    borderColor = 'border-[#D4A373]';
+                }
+
+                return `
+                    <div class="absolute flex flex-col p-2 rounded-lg w-32 sm:w-40 text-center shadow-lg transition-transform duration-300 hover:scale-[1.02] cursor-pointer text-sm ${bgColor} ${borderColor} border"
+                         style="
+                            /* Position the center of the element */
+                            left: ${x}%; 
+                            top: ${y}%; 
+                            transform: translate(-50%, -50%); 
+                            min-height: 100px; /* Adjusted height */
+                         "
+                        onclick="handleMonthClick(${m.id}); document.getElementById('dashboard').scrollIntoView({behavior: 'smooth'})"
+                    >
+                        <!-- Line 1: Month Number and Hebrew Name -->
+                        <div class="text-base font-bold text-[#2D2A26] mb-1">
+                            ${m.id}. ${m.sub}
+                        </div>
+                        
+                        <!-- Line 2: Agricultural Feature -->
+                        <div class="text-xs ${agriColor} font-medium my-0.5">
+                            ${agriText}
+                        </div>
+
+                        <!-- Line 3: Feast -->
+                        <div class="text-xs ${feastColor} italic mt-1">
+                            ${feastText}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Append segments to the wheel container
+            cycleWheelEl.innerHTML += segmentsHTML; 
+        }
+
+        // --- Render Functions ---
+        
+        function renderMonthButtons() {
+            monthGridEl.innerHTML = monthsData.map(m => {
+                const seasonColor = m.id >= 8 && m.id <= 12 || m.id === 1 || m.id === 2 ? 'border-blue-200 bg-blue-50' : 'border-orange-200 bg-orange-50';
+                const activeClass = m.id === currentMonthId ? 'ring-2 ring-offset-1 ring-[#606C38] font-bold shadow-inner' : 'hover:bg-gray-100';
+                
+                return `
+                    <button onclick="handleMonthClick(${m.id})" 
+                        class="p-2 text-sm text-center border rounded transition-all duration-200 ${seasonColor} ${activeClass}">
+                        <span class="block text-xs text-gray-500">${m.id}월</span>
+                        <span class="block font-medium">${m.sub}</span>
+                        <!-- 폰트 크기를 text-xs에서 text-base로, 색상을 text-gray-400에서 text-gray-700으로 키워서 가독성 향상 -->
+                        <span class="block text-base text-gray-700 font-serif" dir="rtl">${m.hebrewScript}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMonthDetail(id) {
+            const data = monthsData.find(m => m.id === id);
+            if (!data) return;
+
+            // Determine Season Icon/Color
+            let weatherIcon = 'fa-sun';
+            let weatherColor = 'text-orange-500';
+            let weatherBg = 'bg-orange-100';
+            
+            if (data.season.includes('Rain') || data.season.includes('Change')) {
+                weatherIcon = 'fa-cloud-showers-heavy';
+                weatherColor = 'text-blue-600';
+                weatherBg = 'bg-blue-100';
+            } else if (data.season === 'DryHot') {
+                weatherIcon = 'fa-fire';
+                weatherColor = 'text-red-600';
+                weatherBg = 'bg-red-100';
+            }
+
+            const feastBadges = data.feasts.length > 0 
+                ? data.feasts.map(f => `<span class="inline-block px-3 py-1 bg-[#BC4749] text-white text-xs rounded-full mb-1 mr-1">${f}</span>`).join('') 
+                : '<span class="text-gray-400 text-sm">주요 절기 없음</span>';
+
+            const html = `
+                <div class="flex justify-between items-start border-b pb-4 mb-4">
+                    <div>
+                        <h3 class="text-3xl font-serif font-bold text-[#2D2A26]">${data.sub} (${data.name})</h3>
+                        <p class="text-gray-500 mt-1">현대 달력: <span class="font-semibold">${data.modern}</span></p>
+                    </div>
+                    <div class="flex flex-col items-center p-3 rounded-lg ${weatherBg}">
+                        <i class="fas ${weatherIcon} ${weatherColor} text-2xl mb-1"></i>
+                        <span class="text-xs font-bold ${weatherColor}">${data.rain}</span>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">농업 활동 (Agriculture)</h4>
+                        <div class="flex items-center">
+                            <div class="w-1 bg-[#606C38] h-10 mr-4 rounded"></div>
+                            <p class="text-lg font-medium text-gray-800">${data.agri}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">절기 (Festivals)</h4>
+                        <div class="flex flex-wrap">
+                            ${feastBadges}
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded border border-gray-100 shadow-sm">
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">배경 설명</h4>
+                        <p class="text-gray-700 leading-relaxed">${data.desc}</p>
+                    </div>
+                </div>
+            `;
+            
+            monthDetailCardEl.innerHTML = html;
+        }
+
+        // --- Event Handlers ---
+        function handleMonthClick(id) {
+            currentMonthId = id;
+            renderMonthButtons(); // Re-render to update active state
+            renderMonthDetail(id);
+        }
+
+        // --- Chart Logic ---
+        function renderChart() {
+            const ctx = agriChartEl.getContext('2d');
+            
+            // Labels: 1월 ~ 12월
+            const labels = monthsData.map(m => m.id + '월');
+
+            // Data Mapping (Conceptually 0 = None, 1 = Low, 2 = High activity)
+            // Rain (High in 8-12, 1)
+            const rainData = [1, 0, 0, 0, 0, 0, 0, 1, 3, 3, 3, 2]; // Visual height representing Rain
+            
+            // 파종/성장 (8월~1월이 핵심)
+            const plantGrowData = [1, 1, 0, 0, 0, 0, 0, 5, 5, 5, 5, 5]; 
+            // 곡식 수확 (1월~3월)
+            const harvestGrainData = [5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            // 과일 수확 (4월~7월)
+            const harvestFruitData = [0, 0, 0, 2, 4, 5, 5, 0, 0, 0, 0, 0];
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '우기 (비)',
+                            data: rainData, 
+                            backgroundColor: 'rgba(69, 123, 157, 0.3)',
+                            borderColor: 'rgba(69, 123, 157, 0.8)',
+                            borderWidth: 1,
+                            type: 'line',
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '파종/성장 (밀, 보리)',
+                            data: plantGrowData, 
+                            backgroundColor: '#606C38',
+                            stack: 'agri'
+                        },
+                        {
+                            label: '곡식 수확 (보리, 밀)',
+                            data: harvestGrainData,
+                            backgroundColor: '#D4A373',
+                            stack: 'agri'
+                        },
+                        {
+                            // 무화과를 라벨에 명시적으로 추가
+                            label: '과일 수확 (포도, 올리브, 무화과)',
+                            data: harvestFruitData,
+                            backgroundColor: '#BC4749',
+                            stack: 'agri'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            title: { display: true, text: '히브리 종교력 (월)' }
+                        },
+                        y: {
+                            display: false, // Hide Y axis numbers as it's qualitative
+                            min: 0,
+                            max: 10
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    // Combine label and value for stacked bars
+                                    if (context.parsed.y > 0) {
+                                        return context.dataset.label + ': 활동 중';
+                                    }
+                                    return context.dataset.label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Start
+        init();
+
+    </script>
+</body>
+</html>
